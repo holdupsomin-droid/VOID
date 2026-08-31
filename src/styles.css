@@ -1,0 +1,389 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+  background: #030106;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.app {
+  width: 100%;
+  height: 100%;
+}
+
+/* =========================
+   HOME
+========================= */
+
+.home {
+  position: relative;
+
+  width: 100vw;
+  height: 100vh;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at center,
+      #210d35,
+      #0d0415 45%,
+      #020104 100%
+    );
+}
+
+/* =========================
+   PURPLE LIQUID
+========================= */
+
+.glow {
+  position: absolute;
+
+  width: 55vw;
+  height: 55vw;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(145, 45, 255, 0.4),
+      rgba(90, 20, 170, 0.15) 45%,
+      transparent 70%
+    );
+
+  filter: blur(55px);
+
+  pointer-events: none;
+}
+
+.glow-one {
+  top: -25vw;
+  left: -15vw;
+
+  animation: moveOne 18s ease-in-out infinite alternate;
+}
+
+.glow-two {
+  top: 15vh;
+  right: -25vw;
+
+  animation: moveTwo 22s ease-in-out infinite alternate;
+}
+
+.glow-three {
+  bottom: -30vw;
+  left: 15vw;
+
+  animation: moveThree 25s ease-in-out infinite alternate;
+}
+
+/* =========================
+   FUTURISTIC PATTERN
+========================= */
+
+.pattern {
+  position: absolute;
+  inset: -50%;
+
+  background:
+    repeating-radial-gradient(
+      ellipse at center,
+      transparent 0,
+      transparent 35px,
+      rgba(180, 90, 255, 0.07) 37px,
+      transparent 40px
+    );
+
+  opacity: 0.65;
+
+  animation: flow 30s linear infinite;
+}
+
+/* =========================
+   CENTER
+========================= */
+
+.hero {
+  position: relative;
+
+  z-index: 5;
+
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+}
+
+.hero h1 {
+  color: white;
+
+  font-size: clamp(70px, 14vw, 180px);
+
+  font-weight: 900;
+
+  line-height: 0.75;
+
+  letter-spacing: 18px;
+
+  text-shadow:
+    0 0 10px white,
+    0 0 25px #a855f7,
+    0 0 55px #7e22ce;
+}
+
+.hero h2 {
+  margin-top: 22px;
+
+  color: #c99aff;
+
+  font-size: clamp(25px, 4vw, 50px);
+
+  letter-spacing: 14px;
+}
+
+.hero p {
+  margin-top: 12px;
+
+  color: rgba(230, 210, 245, 0.7);
+
+  font-size: 11px;
+
+  letter-spacing: 7px;
+}
+
+/* =========================
+   BUBBLE SEARCH
+========================= */
+
+.hero form {
+  width: min(430px, 78vw);
+
+  height: 58px;
+
+  margin-top: 42px;
+
+  padding: 5px;
+
+  display: flex;
+  align-items: center;
+
+  border-radius: 999px;
+
+  background: rgba(20, 7, 32, 0.78);
+
+  border: 1px solid rgba(190, 125, 255, 0.4);
+
+  box-shadow:
+    0 0 25px rgba(130, 50, 230, 0.18);
+
+  backdrop-filter: blur(15px);
+}
+
+.hero form span {
+  width: 40px;
+
+  color: #c084fc;
+
+  font-size: 25px;
+}
+
+.hero form input {
+  flex: 1;
+
+  min-width: 0;
+
+  height: 100%;
+
+  border: 0;
+  outline: 0;
+
+  background: transparent;
+
+  color: white;
+
+  font-size: 14px;
+}
+
+.hero form input::placeholder {
+  color: rgba(220, 200, 235, 0.45);
+}
+
+.hero form button {
+  width: 47px;
+  height: 47px;
+
+  border: 0;
+
+  border-radius: 50%;
+
+  background: rgba(150, 65, 235, 0.3);
+
+  color: #d8b4fe;
+
+  font-size: 21px;
+
+  cursor: pointer;
+}
+
+/* =========================
+   VIEWER
+========================= */
+
+.viewer {
+  width: 100vw;
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #050208;
+}
+
+.toolbar {
+  height: 58px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 7px 10px;
+
+  background: #08040d;
+
+  border-bottom: 1px solid rgba(170, 90, 255, 0.3);
+}
+
+.toolbar button {
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  border: 0;
+
+  border-radius: 50%;
+
+  background: rgba(145, 60, 220, 0.25);
+
+  color: white;
+
+  font-size: 20px;
+
+  cursor: pointer;
+}
+
+.toolbar form {
+  flex: 1;
+}
+
+.toolbar input {
+  width: 100%;
+  height: 42px;
+
+  padding: 0 16px;
+
+  border-radius: 999px;
+
+  border: 1px solid rgba(170, 90, 255, 0.35);
+
+  outline: 0;
+
+  background: rgba(20, 8, 30, 0.85);
+
+  color: white;
+}
+
+.viewer iframe {
+  flex: 1;
+
+  width: 100%;
+  height: 100%;
+
+  border: 0;
+
+  background: #050208;
+}
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes moveOne {
+  to {
+    transform: translate(20vw, 15vh) scale(1.15);
+  }
+}
+
+@keyframes moveTwo {
+  to {
+    transform: translate(-18vw, 12vh) scale(1.2);
+  }
+}
+
+@keyframes moveThree {
+  to {
+    transform: translate(-15vw, -18vh) scale(1.15);
+  }
+}
+
+@keyframes flow {
+  from {
+    transform: rotate(-10deg) scale(1.1);
+  }
+
+  to {
+    transform: rotate(10deg) scale(1.1);
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+  .hero h1 {
+    font-size: 58px;
+    letter-spacing: 8px;
+  }
+
+  .hero h2 {
+    font-size: 20px;
+    letter-spacing: 8px;
+  }
+
+  .hero p {
+    font-size: 8px;
+    letter-spacing: 4px;
+  }
+
+  .hero form {
+    width: 78vw;
+    height: 52px;
+  }
+
+  .hero form button {
+    width: 41px;
+    height: 41px;
+  }
+}
